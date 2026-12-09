@@ -1,5 +1,6 @@
 import studyData from '@/data/studyData'
 import Card from '@/components/Card'
+import { isUpcoming } from '@/components/UpcomingBadge'
 import { genPageMetadata } from 'app/seo'
 
 export const metadata = genPageMetadata({ title: 'Study' })
@@ -19,7 +20,13 @@ export default function Study() {
         <div className="container py-12">
           <div className="-m-4 flex flex-wrap">
             {studyData.map((d) => (
-              <Card key={d.title} title={d.title} description={d.description} href={d.href} />
+              <Card
+                key={d.title}
+                title={d.title}
+                description={d.description}
+                href={isUpcoming(d.href) ? undefined : d.href}
+                upcoming={isUpcoming(d.href)}
+              />
             ))}
           </div>
         </div>
