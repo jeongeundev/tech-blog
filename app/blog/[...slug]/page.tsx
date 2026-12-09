@@ -2,6 +2,7 @@ import 'css/prism.css'
 import 'katex/dist/katex.css'
 
 import PageTitle from '@/components/PageTitle'
+import SeriesNav from '@/components/SeriesNav'
 import { components } from '@/components/MDXComponents'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
 import { sortPosts, coreContent, allCoreContent } from 'pliny/utils/contentlayer'
@@ -106,6 +107,16 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
 
   const Layout = layouts[post.layout || defaultLayout]
 
+  const seriesPosts = post.series
+    ? sortedCoreContents
+        .filter((p) => p.series === post.series)
+        .sort(
+          (a, b) =>
+            (a.seriesOrder ?? Infinity) - (b.seriesOrder ?? Infinity) ||
+            a.date.localeCompare(b.date)
+        )
+    : []
+
   return (
     <>
       <script
@@ -113,6 +124,9 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Layout content={mainContent} authorDetails={authorDetails} next={next} prev={prev}>
+        {post.series && (
+          <SeriesNav series={post.series} posts={seriesPosts} currentPath={post.path} />
+        )}
         <MDXLayoutRenderer code={post.body.code} components={components} toc={post.toc} />
       </Layout>
     </>
