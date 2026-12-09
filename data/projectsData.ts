@@ -9,7 +9,7 @@ const projectsData: Project[] = [
   {
     title: 'OpenArchive',
     description:
-      '오픈소스 개발자 대회 출품작. OpenSQL 기반으로 문서를 저장·검색하고 AI로 관리하는 문서관리 플랫폼.',
+      '오픈소스 개발자 대회 본선 진출작. OpenSQL 기반 AI 문서관리 플랫폼을 1인 개발로 기능 명세부터 QA, 최종 발표까지 진행.',
     href: '/tags/openarchive',
   },
 ]
