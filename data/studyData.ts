@@ -11,6 +11,11 @@ const studyData: StudyCategory[] = [
     href: '/tags/ai',
   },
   {
+    title: 'Architecture',
+    description: '소프트웨어 설계와 아키텍처 패턴을 공부하며 정리한 기록.',
+    href: '/tags/architecture',
+  },
+  {
     title: 'Backend',
     description: 'FastAPI, PostgreSQL, REST API 설계 등 백엔드 개발 공부 기록.',
     href: '/tags/backend',

@@ -3,8 +3,8 @@ const siteMetadata = {
   title: 'Jeongeun Dev Blog',
   author: 'jeongeun',
   headerTitle: 'Jeongeun Dev Blog',
-  description: 'A blog documenting my journey learning web development',
-  language: 'en-us',
+  description: '설계와 AI 에이전트를 공부하며 기록하는 개발 블로그',
+  language: 'ko',
   theme: 'system', // system, dark or light
   siteUrl: 'https://tech-blog-nu-tan.vercel.app',
   siteRepo: 'https://github.com/jeongeundev/tech-blog',
@@ -12,7 +12,7 @@ const siteMetadata = {
   socialBanner: `${process.env.BASE_PATH || ''}/static/images/twitter-card.png`,
   email: 'kjeongeun.dev@gmail.com',
   github: 'https://github.com/jeongeundev',
-  locale: 'en-US',
+  locale: 'ko-KR',
   // set to true if you want a navbar fixed to the top
   stickyNav: false,
   analytics: {
@@ -71,7 +71,7 @@ const siteMetadata = {
       // example: https://giscus.app/themes/custom_example.css
       themeURL: '',
       // This corresponds to the `data-lang="en"` in giscus's configurations
-      lang: 'en',
+      lang: 'ko',
     },
   },
   search: {
