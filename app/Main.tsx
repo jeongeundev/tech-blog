@@ -6,6 +6,7 @@ import NewsletterForm from 'pliny/ui/NewsletterForm'
 import projectsData from '@/data/projectsData'
 import studyData from '@/data/studyData'
 import Image from '@/components/Image'
+import UpcomingBadge, { isUpcoming } from '@/components/UpcomingBadge'
 
 const MAX_DISPLAY = 5
 
@@ -61,12 +62,19 @@ export default function Home({ posts }) {
               <ul className="space-y-3">
                 {projectsData.map((p) => (
                   <li key={p.title}>
-                    <Link
-                      href={p.href ?? '/projects'}
-                      className="hover:text-primary-500 dark:hover:text-primary-400 font-medium text-gray-900 dark:text-gray-100"
-                    >
-                      {p.title}
-                    </Link>
+                    {isUpcoming(p.href) ? (
+                      <span className="font-medium text-gray-900 dark:text-gray-100">
+                        {p.title}
+                        <UpcomingBadge />
+                      </span>
+                    ) : (
+                      <Link
+                        href={p.href ?? '/projects'}
+                        className="hover:text-primary-500 dark:hover:text-primary-400 font-medium text-gray-900 dark:text-gray-100"
+                      >
+                        {p.title}
+                      </Link>
+                    )}
                     <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
                       {p.description}
                     </p>
@@ -89,12 +97,19 @@ export default function Home({ posts }) {
               <ul className="space-y-3">
                 {studyData.map((s) => (
                   <li key={s.title}>
-                    <Link
-                      href={s.href}
-                      className="hover:text-primary-500 dark:hover:text-primary-400 font-medium text-gray-900 dark:text-gray-100"
-                    >
-                      {s.title}
-                    </Link>
+                    {isUpcoming(s.href) ? (
+                      <span className="font-medium text-gray-900 dark:text-gray-100">
+                        {s.title}
+                        <UpcomingBadge />
+                      </span>
+                    ) : (
+                      <Link
+                        href={s.href}
+                        className="hover:text-primary-500 dark:hover:text-primary-400 font-medium text-gray-900 dark:text-gray-100"
+                      >
+                        {s.title}
+                      </Link>
+                    )}
                     <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
                       {s.description}
                     </p>
